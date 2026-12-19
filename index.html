@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="zh-CN" data-base="">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>拾遗</title>
+  <meta name="description" content="NO ANYTHING">
+  <script>try{var t=localStorage.getItem("theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap-wide topbar-inner">
+      <a class="brand" href="index.html">
+        <svg class="brand-spark" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2c.7 5.2 4.8 9.3 10 10-5.2.7-9.3 4.8-10 10-.7-5.2-4.8-9.3-10-10 5.2-.7 9.3-4.8 10-10Z"/></svg>
+        <span>拾遗</span>
+        <span class="brand-tag">NOTES</span>
+      </a>
+      <nav class="site-nav" aria-label="主导航">
+        <a href="index.html" aria-current="page">文章</a>
+        <a href="about.html">关于</a>
+        <span class="nav-tools">
+          <button class="cmd-trigger" type="button" aria-label="快捷搜索">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+            <span class="cmd-label">检索</span>
+            <kbd>/</kbd>
+          </button>
+          <button class="icon-btn theme-toggle" type="button" aria-label="切换明暗"></button>
+        </span>
+      </nav>
+    </div>
+  </header>
+
+  <div class="wrap-wide">
+    <main>
+      <section class="hero-band">
+        <div class="hero-grid">
+          <div class="hero-copy">
+            <p class="hero-kicker"><span class="pulse-dot" aria-hidden="true"></span>2026</p>
+            <h1 class="hero-title">你好<br><span class="accent-phrase">欢迎光临我的小站</span></h1>
+          </div>
+
+          <div class="hero-aside">
+            <p class="hero-desc">这里会分享一些我自己做的开源项目，或者一些很优秀的开源项目，或者是一些其他的乱七八糟的东西，也会分享一些关于ai的使用等等，乱七八糟的啥都有。</p>
+            <div class="hero-foot">
+              <div class="hero-links">
+                <a href="https://github.com/qincnd" target="_blank" rel="noreferrer"><span class="mono">GitHub</span> <span class="ext">↗</span></a>
+                <a href="mailto:qincnd@qincnd.eu.org"><span class="mono">qincnd@qincnd.eu.org</span></a>
+                <a href="posts/typography.html">排版规范</a>
+              </div>
+              <span class="hero-stats" data-hero-stats>00 篇 · 00 开源</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="catalog-band" id="writing">
+        <div class="catalog-head">
+          <div class="catalog-title-group">
+            <h2 class="catalog-title">近期文章</h2>
+            <span class="catalog-count"><span data-post-count>00</span> 篇</span>
+          </div>
+          <div class="filter" role="group" aria-label="按分类筛选">
+            <button type="button" data-filter="all" aria-pressed="true">
+              <svg class="chip-check" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 13l4 4L19 7"/></svg>
+              <span>全部</span>
+            </button>
+            <button type="button" data-filter="oss" aria-pressed="false">
+              <svg class="chip-check" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 13l4 4L19 7"/></svg>
+              <span>开源项目</span>
+            </button>
+            <button type="button" data-filter="other" aria-pressed="false">
+              <svg class="chip-check" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 13l4 4L19 7"/></svg>
+              <span>其他</span>
+            </button>
+          </div>
+        </div>
+
+        <!--
+          未来某篇文章有真实配图时，给卡片加上 class="has-media"，并在 .story-body 前插入：
+          <div class="story-media"><img src="assets/your-cover.jpg" alt="配图说明"></div>
+        -->
+        <div class="editorial-grid">
+          <!-- STUDIO:CARDS:START -->
+
+          <!-- STUDIO:CARDS:END -->
+        </div>
+
+        <!-- 往期精密归档 -->
+        <div class="archive-block">
+          <h3 class="archive-label">往期归档</h3>
+          <ul class="archive-list">
+            <!-- STUDIO:ARCHIVE:START -->
+
+            <!-- STUDIO:ARCHIVE:END -->
+          </ul>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <span>© 2026 拾遗</span>
+      <span class="mono">HANDCRAFTED HTML · CSS · PRESS / TO SEARCH</span>
+    </footer>
+  </div>
+
+  <script src="assets/site.js" defer></script>
+</body>
+</html>
