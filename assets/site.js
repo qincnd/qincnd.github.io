@@ -526,6 +526,12 @@
   /* STUDIO:ITEMS:START */
   const ITEMS = [
       {
+          "title": "测试测试",
+          "meta": "2026.12",
+          "href": "posts/test.html",
+          "kw": "test"
+      },
+      {
           "title": "首页 · 全部文章",
           "meta": "页面",
           "href": "index.html",
@@ -653,4 +659,37 @@
       openCmdk();
     }
   });
+
+  /* ========================================================================
+     9. 可选访问统计（Cloudflare Worker + D1，未配置 stats-api 时零网络请求）
+     ======================================================================== */
+  const statsMeta = document.querySelector('meta[name="stats-api"]');
+  const statsApi = statsMeta ? statsMeta.content.trim().replace(/\/+$/, "") : "";
+  const isLocal =
+    location.protocol === "file:" ||
+    location.hostname === "localhost" ||
+    location.hostname === "127.0.0.1";
+
+  if (statsApi && !isLocal) {
+    const showViews =
+      document.querySelector('meta[name="stats-show-views"]')?.content === "1";
+    const pagePath = location.pathname || "/";
+    fetch(`${statsApi}/hit`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ path: pagePath }),
+      keepalive: true
+    })
+      .then((r) => (r.ok ? r.json() : null))
+      .then((data) => {
+        if (!showViews || !data || typeof data.pv !== "number") return;
+        const metaEl = document.querySelector(".post-header .post-meta");
+        if (!metaEl) return;
+        const span = document.createElement("span");
+        span.className = "post-views";
+        span.textContent = `· ${data.pv} 次阅读`;
+        metaEl.appendChild(span);
+      })
+      .catch(() => {});
+  }
 })();
