@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="zh-CN" data-base="../">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>llmfwl：本地优先、插件化的学习助手桌面应用 · 拾遗</title>
+  <script>try{var t=localStorage.getItem("theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+  <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+  <meta name="stats-api" content="https://api.qincnd.eu.org">
+  <meta name="stats-show-views" content="1">
+  <link rel="stylesheet" href="../assets/style.css">
+  <style>
+  @scope (.post-scope) {
+    .fwl-intro {
+      display: flex;
+      align-items: center;
+      gap: 1.35rem;
+      padding: 1.25rem 1.4rem;
+      margin: 0 0 2rem;
+      border-radius: var(--r-md);
+      border: 1px solid var(--border);
+      background: var(--surface);
+      box-shadow: var(--card-shadow);
+    }
+    
+    .fwl-logo {
+      width: 4.5rem;
+      height: 4.5rem;
+      border-radius: 16px;
+      border: 1px solid var(--border);
+      flex-shrink: 0;
+    }
+    
+    .fwl-intro p {
+      margin: 0;
+      color: var(--fg-body);
+      font-size: 0.9375rem;
+      line-height: 1.72;
+    }
+    
+    @media (max-width: 36rem) {
+      .fwl-intro {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+    }
+  }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap-wide topbar-inner">
+      <a class="brand" href="../index.html">
+        <svg class="brand-spark" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2c.7 5.2 4.8 9.3 10 10-5.2.7-9.3 4.8-10 10-.7-5.2-4.8-9.3-10-10 5.2-.7 9.3-4.8 10-10Z"/></svg>
+        <span>拾遗</span>
+        <span class="brand-tag">NOTES</span>
+      </a>
+      <nav class="site-nav" aria-label="主导航">
+        <a href="../index.html" aria-current="page">文章</a>
+        <a href="../about.html">关于</a>
+        <span class="nav-tools">
+          <button class="cmd-trigger" type="button" aria-label="快捷搜索">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+            <span class="cmd-label">检索</span>
+            <kbd>/</kbd>
+          </button>
+          <button class="icon-btn theme-toggle" type="button" aria-label="切换明暗"></button>
+        </span>
+      </nav>
+    </div>
+    <div class="read-progress" aria-hidden="true"></div>
+  </header>
+
+  <div class="wrap post-shell">
+    <aside class="toc" aria-label="文章目录"></aside>
+
+    <main class="article-main">
+      <a class="back-link" href="../index.html">← 返回索引</a>
+
+      <header class="post-header">
+        <p class="post-meta"><span>2026.12.19</span><span class="oss-pill">开源项目</span></p>
+        <h1>llmfwl：本地优先、插件化的学习助手桌面应用</h1>
+        <p class="lede">基于 pywebview 与浏览器扩展中继，整合本地 Ollama、语音转写/克隆、OCR 与多站点模块，默认停在提交前。</p>
+      </header>
+      <figure style="margin:0 0 2.5rem;"><img src="../assets/img/onboarding-hero-mxuhe977.jpg" alt="llmfwl：本地优先、插件化的学习助手桌面应用" style="width:100%;border-radius:var(--r-lg);border:1px solid var(--border);"></figure>
+
+      <article class="prose post-scope">
+<dl class="project-meta">
+  <div class="project-meta-item">
+    <dt>Repo</dt>
+    <dd><a href="https://github.com/AstercoreTeam/freeocs" target="_blank" rel="noreferrer">freeocs ↗</a></dd>
+  </div>
+  <div class="project-meta-item">
+    <dt>Website</dt>
+    <dd><a href="https://llmfwl.auna.eu.org" target="_blank" rel="noreferrer">llmfwl 官网 ↗</a></dd>
+  </div>
+  <div class="project-meta-item">
+    <dt>Stack</dt>
+    <dd>Python / pywebview</dd>
+  </div>
+  <div class="project-meta-item">
+    <dt>License</dt>
+    <dd>AGPL-3.0</dd>
+  </div>
+</dl>
+
+<h2>老实刷课，很枯燥吧</h2>
+
+<div class="fwl-intro">
+  <img class="fwl-logo" src="../assets/img/llmfwl-logo.png" alt="llmfwl Logo">
+  <p><strong>llmfwl</strong>（仓库名 <code>freeocs</code>）用 <strong>pywebview</strong> 做总控台，通过 <strong>浏览器扩展</strong> 中继网页操作，把大模型、语音与 OCR 能力统一收进一套可插拔框架里。</p>
+</div>
+
+<p>起源：刷u校园刷烦了然后开始做了</p>
+
+<h2>架构与内置能力</h2>
+
+<p>整个项目按「框架核心 + 扩展中继 + 插件/模块包」分层，所有插件和站点模块都可以打成 <code>*.focpkg</code> zip 包按需加载和热更新：</p>
+
+<ul>
+<li><strong>桌面端总控台</strong>：基于 <code>pywebview</code>（Windows 复用 WebView2，Linux 走 GTK / WebKitGTK），首页统一管理大模型、音色样本、Token 与全局日志；每个任务模块还可以打开独立的子窗口控制台。</li>
+<li><strong>浏览器扩展中继</strong>：同时提供 Chromium MV3 与 Firefox 扩展，负责页面 Agent 注入、DOM 操作与模块 API 代理。</li>
+<li><strong>内置能力插件</strong>：LLM（云端 API 或本地 <strong>Ollama</strong>，视觉题推荐 <code>qwen2.5vl:7b</code>）、选择题、OCR（<strong>RapidOCR</strong>）、ASR（<strong>faster-whisper</strong>）、TTS 与语音克隆（<strong>Kokoro / Kanade / KokoClone</strong>）。</li>
+<li><strong>内置站点模块</strong>：<strong>U校园</strong>、<strong>WE Learn</strong>、<strong>智慧树</strong>、<strong>学习通</strong>、<strong>OneClass</strong>。</li>
+<li><strong>内置浏览器</strong>：自动测速并从最快镜像下载 <strong>Thorium 138</strong>（Chromium 分支，带 H.264/AAC），支持多线程分块与断点续传；若内置浏览器因环境受限无法启动，会自动回退至系统 Edge → Chrome → Brave。</li>
+</ul>
+
+<h2>几个实用的工程细节</h2>
+
+<h3>1. 默认停在提交前</h3>
+
+<p>安全底线放在默认行为里：<strong>默认关闭自动提交</strong>，流程在提交、交卷或发布前会自动停下等人工确认；确实需要时，再在对应模块面板或独立控制台里显式勾选开启。</p>
+
+<h3>2. 智能数据目录探测</h3>
+
+<p>在 Windows 上，如果用的是 Microsoft Store 版 Python，写 <code>%LOCALAPPDATA%</code> 可能会被系统拒绝。所以启动时会自动探测可写路径：</p>
+
+<ol>
+<li>系统用户目录（Windows 为 <code>%LOCALAPPDATA%\llmFWL</code>）；</li>
+<li>不可写时回退到程序同级的 <code>data/</code>（也可直接加 <code>--portable</code> 强制便携模式）；</li>
+<li>仍然不可写时回退到系统临时目录。</li>
+</ol>
+
+<h3>3. 灵活的打包与 OTA</h3>
+
+<p>除了全量离线包（可随包携带本地模型与 Chromium），仓库还提供了一套终端 TUI 打包工具 <code>scripts/build_tui.py</code>，支持<strong>全量发布</strong>、<strong>仅桌面应用</strong>、<strong>精简应用</strong>、<strong>仅 OTA 更新包</strong>和<strong>仅内置包</strong>等多种预设。</p>
+
+<h2>快速上手（开发模式）</h2>
+
+<p>在仓库根目录（含 <code>main.py</code>）执行：</p>
+
+<div class="code-block"><div class="code-head"><span>POWERSHELL</span><button type="button" class="copy-btn" aria-label="复制代码"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg><span>复制</span></button></div><pre data-lang="POWERSHELL"><code>py -<span class="vsc-n">3.12</span> -m venv .venv
+.\.venv\<span class="vsc-t">Scripts</span>\python.exe -m pip install -e <span class="vsc-s">".[dev]"</span>
+.\.venv\<span class="vsc-t">Scripts</span>\python.exe scripts\build_packages.py
+.\.venv\<span class="vsc-t">Scripts</span>\python.exe scripts\build_extension.py
+$env:<span class="vsc-t">FREEOCS_PACKAGES</span> = <span class="vsc-s">"dist"</span>
+.\.venv\<span class="vsc-t">Scripts</span>\python.exe main.py --dev</code></pre></div>
+
+<p>如果不想依赖本地大模型，也可以只构建精简包并接入云端 API；想了解完整文档与下载包，可以直接访问官网 <a href="https://llmfwl.auna.eu.org" target="_blank" rel="noreferrer">llmfwl.auna.eu.org</a> 或项目仓库 <a href="https://github.com/AstercoreTeam/freeocs" target="_blank" rel="noreferrer">AstercoreTeam/freeocs</a>。</p>
+
+<h2>开源与致谢</h2>
+
+<p>本项目基于 <code>pywebview</code>、<code>faster-whisper</code>、<code>RapidOCR</code>、<code>ONNX Runtime</code>、<code>Kokoro / Kanade / KokoClone</code> 等优秀开源组件构建，代码以 <strong>AGPL-3.0-only</strong> 协议开源，欢迎提交 Issue 和 Pull Request。</p>
+      </article>
+      <nav class="post-nav" aria-label="相邻文章">
+        <a class="next" href="conah.html"><small>较早 →</small><span>ConAH：零第三方依赖的 HyperOS / AOSP / Windows 互传与共享剪贴板桥</span></a>
+      </nav>
+    </main>
+
+    <footer class="site-footer">
+      <span>© 2026 拾遗</span>
+      <span class="mono">HANDCRAFTED HTML · CSS · PRESS / TO SEARCH</span>
+    </footer>
+  </div>
+
+  <script src="../assets/site.js" defer></script>
+</body>
+</html>

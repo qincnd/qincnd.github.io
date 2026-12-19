@@ -205,6 +205,7 @@ body {
   position: relative;
   margin: 0;
   min-height: 100vh;
+  overflow-x: clip;
   background: var(--bg);
   color: var(--fg-body);
   font-family: var(--sans);
@@ -991,6 +992,17 @@ main {
   background: var(--accent);
 }
 
+.catalog-empty {
+  padding: 3.5rem 1.5rem;
+  text-align: center;
+  border: 1px dashed var(--border-strong);
+  border-radius: var(--r-lg);
+  color: var(--muted);
+  font-size: 0.9375rem;
+}
+
+.catalog-empty[hidden] { display: none; }
+
 /* 宽幅精密归档表（往期文章） */
 .archive-block {
   margin-top: 3.5rem;
@@ -1627,6 +1639,14 @@ math[display="block"] {
   color: var(--muted);
 }
 
+.principle-card a {
+  color: var(--accent);
+  text-decoration: underline;
+  text-decoration-color: transparent;
+  text-underline-offset: 0.22em;
+}
+.principle-card a:hover { text-decoration-color: var(--accent); }
+
 .principle-card code {
   font-family: var(--mono);
   font-size: 0.85em;
@@ -1834,6 +1854,7 @@ math[display="block"] {
   .cmd-trigger { padding: 0 0.6rem; }
   .cmd-trigger .cmd-label { display: none; }
   .hero-band { padding: 2.25rem 0 2.75rem; }
+  .hero-links { margin-left: 0; }
   .hero-stats { margin-left: 0; width: 100%; }
   .story-card,
   .story-card.span-7,

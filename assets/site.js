@@ -381,6 +381,20 @@
 
       if (archiveBlock) archiveBlock.hidden = archiveVisible === 0;
       if (countEl) countEl.textContent = String(cardVisible + archiveVisible).padStart(2, "0");
+
+      const band = document.querySelector(".catalog-band");
+      if (band) {
+        let emptyEl = band.querySelector(".catalog-empty");
+        if (!emptyEl) {
+          emptyEl = document.createElement("p");
+          emptyEl.className = "catalog-empty";
+          emptyEl.textContent = "暂无该分类的文章";
+          emptyEl.hidden = true;
+          if (editorialGrid) editorialGrid.insertAdjacentElement("afterend", emptyEl);
+          else band.appendChild(emptyEl);
+        }
+        emptyEl.hidden = cardVisible + archiveVisible > 0;
+      }
     };
 
     filter.addEventListener("click", (e) => {
@@ -526,10 +540,22 @@
   /* STUDIO:ITEMS:START */
   const ITEMS = [
       {
-          "title": "测试测试",
+          "title": "ConAH：零第三方依赖的 HyperOS / AOSP / Windows 互传与共享剪贴板桥",
+          "meta": "开源项目 · 2026.12",
+          "href": "posts/conah.html",
+          "kw": "conah oss 开源项目 不装 CatShare、不靠 LSPosed，用纯原生 Android SDK 与手写 Binder IPC 打通 AOSP、HyperOS 和 Windows 的文件互传与双向共享剪贴板。"
+      },
+      {
+          "title": "llmfwl：本地优先、插件化的学习助手桌面应用",
+          "meta": "开源项目 · 2026.12",
+          "href": "posts/llmfwl.html",
+          "kw": "llmfwl oss 开源项目 基于 pywebview 与浏览器扩展中继，整合本地 Ollama、语音转写/克隆、OCR 与多站点模块，默认停在提交前。"
+      },
+      {
+          "title": "Hello World",
           "meta": "2026.12",
-          "href": "posts/test.html",
-          "kw": "test"
+          "href": "posts/helloworld.html",
+          "kw": "helloworld"
       },
       {
           "title": "首页 · 全部文章",

@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="zh-CN" data-base="../">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ConAH：零第三方依赖的 HyperOS / AOSP / Windows 互传与共享剪贴板桥 · 拾遗</title>
+  <script>try{var t=localStorage.getItem("theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+  <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+  <meta name="stats-api" content="https://api.qincnd.eu.org">
+  <meta name="stats-show-views" content="1">
+  <link rel="stylesheet" href="../assets/style.css">
+  <style>
+  @scope (.post-scope) {
+    .conah-shots {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 0.75rem;
+      margin: 2rem 0;
+    }
+    
+    .conah-shots figure {
+      margin: 0;
+    }
+    
+    .conah-shots img {
+      width: 100%;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      box-shadow: var(--card-shadow);
+    }
+    
+    .conah-shots figcaption {
+      margin-top: 0.5rem;
+      font-size: 0.75rem;
+      color: var(--faint);
+      text-align: center;
+    }
+    
+    @media (max-width: 48rem) {
+      .conah-shots {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+  }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap-wide topbar-inner">
+      <a class="brand" href="../index.html">
+        <svg class="brand-spark" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2c.7 5.2 4.8 9.3 10 10-5.2.7-9.3 4.8-10 10-.7-5.2-4.8-9.3-10-10 5.2-.7 9.3-4.8 10-10Z"/></svg>
+        <span>拾遗</span>
+        <span class="brand-tag">NOTES</span>
+      </a>
+      <nav class="site-nav" aria-label="主导航">
+        <a href="../index.html" aria-current="page">文章</a>
+        <a href="../about.html">关于</a>
+        <span class="nav-tools">
+          <button class="cmd-trigger" type="button" aria-label="快捷搜索">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+            <span class="cmd-label">检索</span>
+            <kbd>/</kbd>
+          </button>
+          <button class="icon-btn theme-toggle" type="button" aria-label="切换明暗"></button>
+        </span>
+      </nav>
+    </div>
+    <div class="read-progress" aria-hidden="true"></div>
+  </header>
+
+  <div class="wrap post-shell">
+    <aside class="toc" aria-label="文章目录"></aside>
+
+    <main class="article-main">
+      <a class="back-link" href="../index.html">← 返回索引</a>
+
+      <header class="post-header">
+        <p class="post-meta"><span>2026.12.19</span><span class="oss-pill">开源项目</span></p>
+        <h1>ConAH：零第三方依赖的 HyperOS / AOSP / Windows 互传与共享剪贴板桥</h1>
+        <p class="lede">不装 CatShare、不靠 LSPosed，用纯原生 Android SDK 与手写 Binder IPC 打通 AOSP、HyperOS 和 Windows 的文件互传与双向共享剪贴板。</p>
+      </header>
+
+      <article class="prose post-scope">
+<dl class="project-meta">
+  <div class="project-meta-item">
+    <dt>Repo</dt>
+    <dd><a href="https://github.com/qincnd/conAH" target="_blank" rel="noreferrer">qincnd/conAH ↗</a></dd>
+  </div>
+  <div class="project-meta-item">
+    <dt>Platform</dt>
+    <dd>Android 12+ / Win</dd>
+  </div>
+  <div class="project-meta-item">
+    <dt>Deps</dt>
+    <dd>Zero 3rd-party</dd>
+  </div>
+  <div class="project-meta-item">
+    <dt>License</dt>
+    <dd>MIT</dd>
+  </div>
+</dl>
+
+<p>平时同时用 <strong>AOSP</strong>、<strong>HyperOS</strong> 和 <strong>Windows 11</strong>，最烦的就是两件小事：传个文件要找聊天软件中转，复制一段文字或截图没法直接落到另一台设备的剪贴板。</p>
+
+<p>于是写了 <strong>ConAH</strong>。它是一套<strong>零第三方依赖</strong>的跨设备互联方案，既可以作为 <strong>Magisk / KernelSU 模块</strong> 刷入，也可以当成<strong>独立伴侣 App</strong> 安装——不需要 CatShare APK，不需要 LSPosed，Android 端只用原生 Android SDK、Kotlin 标准库和手写原始 Binder IPC。</p>
+
+<div class="conah-shots">
+  <figure>
+    <img src="../assets/img/conah-hyperos-home.png" alt="HyperOS 4.0 首页">
+    <figcaption>HyperOS 精简模式</figcaption>
+  </figure>
+  <figure>
+    <img src="../assets/img/conah-hyperos-clip.png" alt="HyperOS 配对与蓝牙离线同步">
+    <figcaption>靠近配对与离线同步</figcaption>
+  </figure>
+  <figure>
+    <img src="../assets/img/conah-aosp-settings.png" alt="AOSP 15 设置与 Monet 动态取色">
+    <figcaption>Monet 取色</figcaption>
+  </figure>
+  <figure>
+    <img src="../assets/img/conah-aosp-webui.png" alt="KernelSU WebUI">
+    <figcaption>KernelSU WebUI</figcaption>
+  </figure>
+</div>
+
+<h2>几个核心设计取舍</h2>
+
+<h3>1. HyperOS 与 AOSP 自动适配</h3>
+
+<p>不同系统环境没必要硬塞同一套入口。ConAH 在安装与运行时会自动探测 <code>ro.mi.os.version.name</code>、<code>ro.miui.ui.version.name</code> 与系统小米互传组件：</p>
+
+<ul>
+<li><strong>AOSP 模式</strong>：启用完整 <strong>MTA（互传联盟 / 小米互传）</strong> 双向文件传输 + 跨端共享剪贴板，接入系统分享面板 <strong>Direct Share</strong> 与控制中心快捷磁贴。</li>
+<li><strong>HyperOS / MIUI 精简模式</strong>：自动隐藏冗余的文件互传入口（继续交由系统原生「小米互传」接管），只保留跨端配对、共享剪贴板与纯文本分享入口。</li>
+</ul>
+
+<h3>2. 零依赖 Shizuku v13 与后台剪贴板守护</h3>
+
+<p>Android 10+ 限制非前台应用直接读取系统剪贴板。ConAH 通过独立的 <code>ClipDaemon</code> 进程以 <code>UID 2000 (com.android.shell)</code> 常驻监听剪贴板变化，并通过本机 <code>127.0.0.1:49315</code> 回报心跳与变更。</p>
+
+<p>为了不引入任何第三方库，Shizuku 通道直接手写了 <code>BinderContainer</code>、<code>ShizukuBridgeProvider</code> 与原始 Binder 事务号（<code>getVersion=2</code>、<code>newProcess=7</code>、<code>requestPermission=14</code>、<code>attachApplication=17</code> 等），同时兼容 <strong>Root / 模块开机自启</strong> 和 <strong>一键 ADB 命令</strong> 三种拉起方式。</p>
+
+<h3>3. 蓝牙靠近自动配对 + 离线短文本降级</h3>
+
+<p>很多时候两台手机并没有连在同一个 Wi-Fi 下。除了局域网的 HTTP/JSON（<code>:49315</code>）+ UDP（<code>:49317</code>）自动发现通道，ConAH 还做了一层独立的 BLE GATT 服务（<code>0xC0A1</code>）：</p>
+
+<ul>
+<li>物理靠近（<code>RSSI ≥ -60 dBm</code>）时自动识别附近 ConAH 设备并弹出确认通知，点一下「同意」即可完成双向配对；</li>
+<li>无局域网或处于不同网段时，短文本（≤ 1500 字节）自动降级走纯蓝牙 BLE 分片投递；</li>
+<li>双端均按内容 SHA-256 哈希去重，避免 A → B → A 的回环触发。</li>
+</ul>
+
+<h3>4. 热点并发双频 MTA 互传</h3>
+
+<p>在 AOSP 模式下开启个人热点时，接收端会探测当前热点频段（2.4GHz / 5GHz）并在 <code>DeviceInfo</code> 中上报引导字段；发送端在 Root 环境下通过 <code>START_DUAL_AP</code> / <code>STOP_DUAL_AP</code> 在反向频段起辅助 AP，不断热点也能完成互传。</p>
+
+<p>信令层面走自签 TLS 的 WSS，握手流程非常精简：</p>
+
+<div class="code-block"><div class="code-head"><span>TEXT</span><button type="button" class="copy-btn" aria-label="复制代码"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg><span>复制</span></button></div><pre data-lang="TEXT"><code>&lt;&lt; action:0:versionNegotiation
+&gt;&gt; ack:0:versionNegotiation
+&lt;&lt; action:1:sendRequest:{"taskId":"...","fileNames":[...],...}
+&gt;&gt; ack:1:sendRequest
+(HTTPS) GET /download?taskId=&lt;taskId&gt;  --&gt;  ZIP 流解压写入 Download/ConAH/
+&gt;&gt; action:99:status:{"type":1,"status":"ok",...}</code></pre></div>
+
+<h2>快速上手</h2>
+
+<p>前往 <a href="https://github.com/qincnd/conAH/releases" target="_blank" rel="noreferrer">GitHub Releases</a> 下载对应安装包：</p>
+
+<ul>
+<li><strong>Magisk / KernelSU 模块（推荐，AOSP & 已 Root 设备）</strong>：刷入 <code>ConAH-MTA-vXXX.zip</code> 并重启，开机后可自动隐藏桌面图标，直接在 KernelSU WebUI 中管理全部配置。</li>
+<li><strong>独立 APK（推荐，未 Root 的 HyperOS / MIUI 设备）</strong>：安装后打开 Shizuku 授权，或复制设置页里的 ADB 一键命令启动守护。</li>
+<li><strong>Windows 伴侣工具</strong>：纯 Python 3.9+ 标准库实现（无需 <code>pip install</code> 任何依赖），直接运行：</li>
+</ul>
+
+<div class="code-block"><div class="code-head"><span>POWERSHELL</span><button type="button" class="copy-btn" aria-label="复制代码"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg><span>复制</span></button></div><pre data-lang="POWERSHELL"><code>python tools/win_clipboard_sync.py</code></pre></div>
+
+<p>在手机端 <strong>剪贴板</strong> 页点击扫描发现电脑或输入 6 位配对码，即可实时双向同步文本与图片（Win32 <code>CF_DIB</code> ↔ PNG）。</p>
+
+<h2>兼容性说明</h2>
+
+<p>目前仅在 <strong>AOSP 15</strong>、<strong>HyperOS 4.0</strong> 与 <strong>Windows 11</strong> 上完成了完整的真机实测验证，其他 Android / ROM 版本不保证完全兼容。如果在你的设备上遇到问题，欢迎到 <a href="https://github.com/qincnd/conAH" target="_blank" rel="noreferrer">github.com/qincnd/conAH</a> 提交 Issue 或发邮件反馈。</p>
+
+<p>代码以 <strong>MIT License</strong> 开源。</p>
+      </article>
+      <nav class="post-nav" aria-label="相邻文章">
+        <a class="next" href="llmfwl.html"><small>较早 →</small><span>llmfwl：本地优先、插件化的学习助手桌面应用</span></a>
+      </nav>
+    </main>
+
+    <footer class="site-footer">
+      <span>© 2026 拾遗</span>
+      <span class="mono">HANDCRAFTED HTML · CSS · PRESS / TO SEARCH</span>
+    </footer>
+  </div>
+
+  <script src="../assets/site.js" defer></script>
+</body>
+</html>
