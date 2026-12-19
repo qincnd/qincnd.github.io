@@ -361,11 +361,36 @@
       buttons.forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.filter === cat)));
 
       let cardVisible = 0;
+      const visibleCards = [];
       cards.forEach((c) => {
         const show = cat === "all" || c.dataset.cat === cat;
         c.hidden = !show;
-        if (show) cardVisible++;
+        c.classList.remove("col-2", "col-3", "col-6");
+        if (show) {
+          cardVisible++;
+          visibleCards.push(c);
+        }
       });
+
+      // 三三两两式自动分配（1=整行, 2=2, 3=3, 4=2+2, 5=3+2, 6=3+3...）
+      const rows = [];
+      let rem = visibleCards.length;
+      if (rem === 1) rows.push(1);
+      else if (rem === 2) rows.push(2);
+      else if (rem === 4) rows.push(2, 2);
+      else {
+        while (rem > 0) {
+          if (rem === 4) { rows.push(2, 2); rem = 0; }
+          else if (rem === 2) { rows.push(2); rem = 0; }
+          else if (rem === 1) { rows.push(1); rem = 0; }
+          else { rows.push(3); rem -= 3; }
+        }
+      }
+      let cursor = 0;
+      for (const size of rows) {
+        const cls = size === 3 ? "col-2" : size === 2 ? "col-3" : "col-6";
+        for (let k = 0; k < size; k++) visibleCards[cursor++]?.classList.add(cls);
+      }
 
       if (editorialGrid) {
         editorialGrid.hidden = cardVisible === 0;

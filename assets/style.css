@@ -811,10 +811,10 @@ main {
 
 .filter button[aria-pressed="true"] .chip-check { display: inline-block; }
 
-/* DeepMind 12 栏编辑展示网格（7:5 / 5:7 交错节奏） */
+/* 三三两两式自动分配网格（6 栏基座：2 栏=三列，3 栏=两列） */
 .editorial-grid {
   display: grid;
-  grid-template-columns: repeat(12, minmax(0, 1fr));
+  grid-template-columns: repeat(6, minmax(0, 1fr));
   gap: 1.25rem;
 }
 
@@ -822,7 +822,7 @@ main {
 
 .story-card {
   position: relative;
-  grid-column: span 6;
+  grid-column: span 3;
   display: flex;
   flex-direction: column;
   border-radius: var(--r-lg);
@@ -837,23 +837,11 @@ main {
 }
 
 .story-card[hidden] { display: none; }
-.story-card.span-7 { grid-column: span 7; }
-.story-card.span-5 { grid-column: span 5; }
 
-/* 当按开源项目筛选后只剩 1 张大卡片时，自然占满全宽 */
-.editorial-grid.is-single .story-card:not([hidden]) {
-  grid-column: 1 / -1;
-}
-.editorial-grid.is-single .story-card.has-media:not([hidden]) {
-  display: grid;
-  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
-}
-.editorial-grid.is-single .story-card.has-media:not([hidden]) .story-media {
-  height: 100%;
-  min-height: 16rem;
-  border-bottom: 0;
-  border-right: 1px solid var(--border);
-}
+/* JS 计算后的三三两两式跨列类（无 JS 默认 2 列） */
+.story-card.col-2 { grid-column: span 2; } /* 一行 3 张 */
+.story-card.col-3 { grid-column: span 3; } /* 一行 2 张 */
+.story-card.col-6 { grid-column: 1 / -1; } /* 仅 1 张 */
 
 /* 鼠标跟随微光层 */
 .story-card::after {
@@ -878,33 +866,69 @@ main {
 
 .story-card:hover::after { opacity: 1; }
 
-/* 预留给未来真实配图的优雅插槽（无配图时不渲染，卡片保持纯文字质感） */
-.story-media {
-  position: relative;
-  height: 13.5rem;
-  background: var(--surface-2);
-  border-bottom: 1px solid var(--border);
-  overflow: hidden;
-}
-
-.story-media img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  transition: transform 0.65s var(--ease-out);
-}
-
-.story-card:hover .story-media img {
-  transform: scale(1.03);
-}
-
+/* 所有卡片统一内边距，确保顶部日期与底部「阅读全文 →」严格同一水平线 */
 .story-body {
   position: relative;
   z-index: 1;
   display: flex;
   flex-direction: column;
   flex: 1;
-  padding: 1.9rem 2.1rem 1.8rem;
+  min-width: 0;
+  padding: 1.85rem 1.85rem 1.7rem;
+}
+
+/* 有真实配图的卡片：右侧内嵌缩略图，文字区保持 stretch 严格对齐基线 */
+.story-card.has-media {
+  flex-direction: row-reverse;
+  align-items: stretch;
+  gap: 1.25rem;
+  padding: 1.85rem 1.85rem 1.7rem;
+}
+
+.story-card.has-media .story-body {
+  padding: 0;
+  position: static;
+}
+
+.story-card.has-media .story-index {
+  position: absolute;
+  top: 1.85rem;
+  right: 1.85rem;
+}
+
+.story-media {
+  position: relative;
+  align-self: center;
+  width: 6.75rem;
+  aspect-ratio: 1 / 1;
+  flex-shrink: 0;
+  margin-top: 0.9rem;
+  border-radius: 14px;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  overflow: hidden;
+  box-shadow: var(--card-shadow);
+}
+
+/* 三列（col-2）卡片空间紧凑，缩略图收至更协调的比例 */
+.story-card.col-2.has-media {
+  gap: 1rem;
+}
+.story-card.col-2.has-media .story-media {
+  width: 5.5rem;
+  border-radius: 12px;
+}
+
+.story-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  transition: transform 0.65s var(--ease-out);
+}
+
+.story-card:hover .story-media img {
+  transform: scale(1.045);
 }
 
 .story-meta {
@@ -1834,12 +1858,20 @@ math[display="block"] {
   .hero-grid,
   .notfound-grid { grid-template-columns: 1fr; gap: 2rem; align-items: start; }
   .lab-stage { min-height: 16rem; aspect-ratio: 16 / 10; }
-  .story-card.span-7,
-  .story-card.span-5 { grid-column: span 6; }
-  .editorial-grid.is-single .story-card.has-media:not([hidden]) { grid-template-columns: 1fr; }
-  .editorial-grid.is-single .story-card.has-media:not([hidden]) .story-media {
-    border-right: 0;
-    border-bottom: 1px solid var(--border);
+  .story-card.col-2,
+  .story-card.col-3 { grid-column: span 3; }
+  .story-card.has-media {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 1.1rem;
+    padding: 1.5rem;
+  }
+  .story-media {
+    align-self: flex-start;
+    width: 5.5rem;
+    margin-top: 0;
+    aspect-ratio: 1 / 1;
+    border-radius: 14px;
   }
   .about-grid { grid-template-columns: 1fr; gap: 2rem; }
   .principle-grid { grid-template-columns: 1fr; }
@@ -1857,11 +1889,13 @@ math[display="block"] {
   .hero-links { margin-left: 0; }
   .hero-stats { margin-left: 0; width: 100%; }
   .story-card,
-  .story-card.span-7,
-  .story-card.span-5 { grid-column: 1 / -1; }
+  .story-card.col-2,
+  .story-card.col-3,
+  .story-card.col-6 { grid-column: 1 / -1; }
   .story-body { padding: 1.5rem 1.45rem; }
+  .story-card.has-media { padding: 1.45rem; }
   .story-title { font-size: 1.25rem; }
-  .story-media { height: 11rem; }
+  .story-media { width: 4.75rem; margin-top: 0; }
   .archive-list a {
     grid-template-columns: 1fr auto;
     gap: 0.35rem 0.75rem;
